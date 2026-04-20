@@ -1,0 +1,13 @@
+<button onclick="showNotification()">Notification yuborish</button>
+
+<script>
+    function showNotification() {
+        if (Notification.permission === 'granted') {
+            new Notification('Salom!', {body: 'Bu test notification', icon: 'https://via.placeholder.com/100'});
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') showNotification();
+            });
+        }
+    }
+</script>
